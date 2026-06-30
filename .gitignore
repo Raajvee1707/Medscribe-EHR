@@ -1,0 +1,19 @@
+# Python Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ML Model Weights & Cache
+.cache/
+huggingface/
+.transformers/
+
+# Dynamic App Runtime files
+backend/temp_*.wav
+backend/record_*.md
+*.wav
+
+# OS/IDE Overhead
+.DS_Store
+.vscode/

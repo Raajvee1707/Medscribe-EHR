@@ -1,0 +1,240 @@
+:root {
+    --bg-main: #FFFFFF;
+    --bg-panel: #F8FAFC;
+    --border-color: #E2E8F0;
+    --accent-blue: #0D0A69;
+    --text-main: #1E293B;
+    --text-muted: #6D6D7A;
+    --accent-green: #10B981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: -0.5px;
+}
+
+.status-badge {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+    height: calc(100vh - 75px);
+    background-color: #F1F5F9;
+}
+
+.panel {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.left-panel {
+    flex: 2;
+    gap: 1.5rem;
+}
+
+.right-panel {
+    flex: 3;
+    overflow-y: auto;
+}
+
+/* Serif Headings Configuration */
+h2, h3, .markdown-body h3 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--accent-blue);
+    font-weight: 700;
+}
+
+h2 { margin-bottom: 0.75rem; font-size: 1.5rem; letter-spacing: -0.3px; }
+h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+input:focus {
+    border-color: var(--accent-blue);
+    background-color: var(--bg-main);
+}
+
+.audio-box {
+    border: 1px dashed var(--text-muted);
+    background-color: var(--bg-panel);
+    border-radius: 4px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.audio-box:hover {
+    border-color: var(--accent-blue);
+    background-color: rgba(13, 10, 105, 0.02);
+}
+
+.mic-icon {
+    font-size: 2rem;
+    background: var(--bg-main);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.audio-box.recording .mic-icon {
+    background: #DC2626;
+    color: white;
+    border-color: #DC2626;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#recordStatus {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.transcript-box {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1.25rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+#transcriptText {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.placeholder-text {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.file-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: var(--bg-panel);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    color: var(--accent-blue);
+}
+
+/* Professional Report Body Layout Styles */
+.markdown-body {
+    line-height: 1.7;
+    font-size: 1rem;
+}
+.markdown-body h3 {
+    margin-top: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25rem;
+}
+.markdown-body h4 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--text-main);
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+.markdown-body hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 1.5rem 0;
+}
+.markdown-body ul {
+    margin-left: 1.25rem;
+    margin-bottom: 1rem;
+}
+.markdown-body li {
+    margin-bottom: 0.4rem;
+    color: var(--text-main);
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Medical Systems - Ambient Clinical Summarizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">⚕️ Aegis Medical Systems</div>
+        <div class="status-badge">System Active</div>
+    </header>
+
+    <main class="container">
+        <section class="panel left-panel">
+            <h2>Patient Encounter</h2>
+            <div class="input-group">
+                <label for="patientId">Patient ID:</label>
+                <input type="text" id="patientId" placeholder="e.g., PT-863" value="PT-863">
+            </div>
+
+            <div class="audio-box" id="audioBox">
+                <div class="mic-icon" id="micBtn">🎙️</div>
+                <p id="recordStatus">Click icon to record encounter audio</p>
+            </div>
+
+            <div class="transcript-box">
+                <h3>Live Transcript Preview</h3>
+                <p id="transcriptText" class="placeholder-text">Audio transcript will appear here after recording...</p>
+            </div>
+        </section>
+
+        <section class="panel right-panel">
+            <div class="panel-header">
+                <h2>Structured EHR Report</h2>
+                <span class="file-tag">Markdown (.md)</span>
+            </div>
+            <div id="markdownOutput" class="markdown-body">
+                <p class="placeholder-text">Awaiting clinical transcript processing...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
